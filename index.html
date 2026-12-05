@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tempo — Metronome</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <a class="brand" href="https://github.com/usefadel" aria-label="Tempo home" target="_blank">
+                <span class="brand-mark" aria-hidden="true">
+                    <span></span><span></span><span></span>
+                </span>
+                <span>TEMPO</span>
+            </a>
+            <button class="icon-button" id="soundToggle" aria-label="Mute sound" title="Mute sound">
+                <svg class="speaker-icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M11 5L6 9H3v6h3l5 4V5Z" />
+                    <path class="sound-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" />
+                </svg>
+            </button>
+        </header>
+
+        <section class="main-stage" aria-label="Metronome controls">
+            <div class="tempo-heading">
+                <span class="eyebrow">TEMPO</span>
+                <div class="tempo-line">
+                    <button class="step-button" id="tempoDown" aria-label="Decrease tempo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12h14" />
+                        </svg>
+                    </button>
+                    <div class="bpm-readout">
+                        <output id="bpmOutput">120</output>
+                        <span>BPM</span>
+                    </div>
+                    <button class="step-button" id="tempoUp" aria-label="Increase tempo">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M12 5v14M5 12h14" />
+                        </svg>
+                    </button>
+                </div>
+                <p class="tempo-name" id="tempoName">Andante</p>
+            </div>
+
+            <div class="visualizer" id="visualizer" aria-label="Beat indicator">
+                <div class="pulse-ring ring-one"></div>
+                <div class="pulse-ring ring-two"></div>
+                <button class="play-button" id="playButton" aria-label="Start metronome">
+                    <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 5v14l11-7Z" />
+                    </svg>
+                    <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 5h4v14H7zM13 5h4v14h-4z" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="tempo-slider-wrap">
+                <span>40</span>
+                <input id="tempoSlider" class="tempo-slider" type="range" min="40" max="208" value="120"
+                    aria-label="Tempo in beats per minute">
+                <span>208</span>
+            </div>
+        </section>
+
+        <footer class="control-panel">
+            <div class="control-group">
+                <label>BEATS</label>
+                <div class="stepper">
+                    <button id="beatsDown" aria-label="Decrease beats per measure">−</button>
+                    <output id="beatsOutput">4</output>
+                    <button id="beatsUp" aria-label="Increase beats per measure">+</button>
+                </div>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <div class="control-group tap-group">
+                <button class="tap-button" id="tapButton">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M9 11V5a2 2 0 0 1 4 0v5l1-1a2 2 0 0 1 3 1v2l1-1a2 2 0 0 1 3 1v3c0 4-3 7-7 7h-1c-3 0-5-1.5-7-4l-2-3a2 2 0 0 1 3-2l2 2Z" />
+                    </svg>
+                    <span>TAP TEMPO</span>
+                </button>
+            </div>
+
+            <div class="control-divider"></div>
+
+            <div class="control-group accent-group">
+                <label>ACCENT</label>
+                <div class="accent-dots" id="accentDots" aria-label="Accent beat"></div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="./script.js"></script>
+</body>
+</html>
